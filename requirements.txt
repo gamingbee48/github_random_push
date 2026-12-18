@@ -1,0 +1,4 @@
+Git
+PowerShell
+Windows 10 or Windows 11
+GitHub authentication
