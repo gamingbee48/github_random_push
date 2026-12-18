@@ -199,6 +199,6 @@ MIT License
 
 **Commit. Push. Drink. Repeat.** 🍻🍻🍻
 
-Made with ❤️, Git and an unnecessary amount of beer emojis. 🍺🍺🍺🍺🍺
+Made with ❤️, Git and an unnecessary amount of Beer. 🍺🍺🍺🍺🍺
 
 **Cheers!** 🍻🍻🍻
