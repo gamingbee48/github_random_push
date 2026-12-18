@@ -1,4 +1,4 @@
-# GitHub Random Push
+# GitHub Auto Push 😎
 
 ## Want to flex a crazy GitHub profile but spend all day gaming instead?
 
@@ -8,115 +8,200 @@ This little tool does the work for you.
 
 Just fork the repository, run `install.bat`, and let your PC automatically generate random data and push updates to GitHub whenever Windows starts.
 
-**You play games. Your GitHub profile stays busy.** 😎
+**You play games. Your GitHub profile stays busy.** 🎮
 
 ---
 
-## Features
+## ✨ Features
 
-- Automatic Windows startup execution
-- Automatic JSON file generation
-- Overwrites the existing `random_data.json`
-- Generates 20 random numbers on every execution
-- Automatically commits changes using Git
-- Automatically pushes updates to GitHub
-- Easy one-time installation
+- Automatically runs when Windows starts.
+- Generates 20 random numbers.
+- Updates `random_data.json` every time it runs.
+- Automatically creates Git commits.
+- Automatically pushes changes to GitHub.
+- Easy one-time installation.
+- No need to manually run anything after setup.
 
-## Requirements
+## 📋 Requirements
 
-The installer automatically checks for required components.
+You need:
 
-| Requirement | Automatic installation |
-|---|---|
-| Windows 10 / 11 | No |
-| Git for Windows | Yes, via winget |
-| PowerShell | No, built into Windows |
-| GitHub authentication | Manual setup |
+- Windows 10 or Windows 11.
+- A GitHub account.
+- Git for Windows (the installer can install it automatically).
+- An internet connection.
 
-All requirements are listed in `requirements.txt`.
+## 🚀 Installation
 
-If Git is missing, the installer attempts to install it using Windows Package Manager (winget).
+### Step 1: Fork This Repository
 
-GitHub authentication must be configured manually before automatic pushes can work.
+First, create your own copy of this project.
 
-## Installation
+1. Open this GitHub repository.
+2. Click the **Fork** button in the top-right corner.
+3. Create your fork.
 
-### 1. Fork the Repository
+You need your own fork because you cannot automatically push changes to someone else's repository.
 
-Create your own fork of this repository on GitHub.
+### Step 2: Download Your Repository
 
-You need your own repository because GitHub does not allow users to push changes to someone else's repository without write permissions.
+Open your fork on GitHub.
 
-### 2. Clone Your Fork
-
-Clone your fork to your computer:
+1. Click the green **Code** button.
+2. Copy the HTTPS URL.
+3. Open Windows Terminal, CMD or PowerShell.
+4. Enter:
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/GitHub-Auto-Push.git
 ```
 
-### 3. Configure GitHub Authentication
+Replace `YOUR_USERNAME` with your GitHub username.
 
-Make sure Git authentication is configured and that you can push to your fork.
+### Step 3: Configure GitHub Authentication
 
-You can use SSH or Git Credential Manager.
+Git needs permission to upload changes to your GitHub account.
 
-Also configure your Git identity if you haven't already:
+Don't worry, this is easier than it sounds!
+
+**1. Open CMD or PowerShell.**
+
+Enter:
+
+```bash
+git config --global credential.helper manager
+```
+
+Nothing visible happens. That's completely normal!
+
+This enables Git Credential Manager, which handles your GitHub login.
+
+**2. Configure your Git identity.**
+
+Enter these commands:
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "YOUR_EMAIL"
 ```
 
-### 4. Install
+Replace the placeholders with your own information.
 
-Open the cloned project folder and execute:
+For the email address, you can use your GitHub-provided private noreply address to avoid exposing your personal email in public commits.
 
-```text
-install.bat
+You can find it here:
+
+https://github.com/settings/emails
+
+**3. Log in to GitHub.**
+
+Open your cloned project folder:
+
+```bash
+cd GitHub-Auto-Push
 ```
 
-The installer creates a shortcut in your Windows Startup folder.
+Then run:
 
-No further manual setup is required.
+```bash
+git push origin main
+```
 
-## How It Works
+A browser window should open asking you to sign in to GitHub.
 
-Whenever Windows starts:
+Log in with the account that owns your fork and authorize Git Credential Manager.
 
-1. `update.bat` is executed automatically.
+If there are no changes to push, Git may simply tell you that everything is up to date. That's fine too.
+
+If authentication has already been configured, no new login may be necessary.
+
+### Step 4: Install GitHub Auto Push
+
+Now comes the easy part!
+
+1. Open your cloned project folder.
+2. Double-click `install.bat`.
+3. Wait until the installation finishes.
+4. That's it!
+
+The installer checks whether Git is installed and attempts to install it if necessary.
+
+It then creates a shortcut in your Windows Startup folder.
+
+**You only need to do this once.**
+
+---
+
+## ⚙️ How It Works
+
+Whenever you log into Windows:
+
+1. `update.bat` starts automatically.
 2. A new timestamp is generated.
-3. 20 random numbers are generated.
+3. 20 random numbers are created.
 4. `random_data.json` is overwritten.
-5. Git stages the modified file.
-6. A new commit is created.
-7. Changes are pushed to your GitHub repository.
+5. Git creates a new commit.
+6. Git pushes the changes to your GitHub repository.
 
-## Project Structure
+Your GitHub repository gets updated automatically.
+
+## 📁 Project Structure
 
 ```text
 GitHub-Auto-Push/
 │
 ├── README.md
+├── requirements.txt
 ├── install.bat
 ├── update.bat
 └── random_data.json
 ```
 
-## Uninstallation
+## 🔒 Privacy & Security
 
-Delete the `GitHub Auto Push` shortcut from your Windows Startup folder.
+Your privacy matters.
+
+- The project does not collect your personal information.
+- It does not read your documents or personal files.
+- It only modifies `random_data.json`.
+- It does not send data to any server other than your configured GitHub repository.
+- GitHub commits can publicly display your Git username and email address.
+
+**Important:** If your repository is public, everyone can see its contents and commit history.
+
+Use a GitHub noreply email address if you don't want to expose your personal email.
+
+## 🗑️ Uninstallation
+
+Want to remove it?
+
+1. Press `Win + R`.
+2. Enter `shell:startup`.
+3. Delete the `GitHub Auto Push` shortcut.
+
+That's it!
 
 Your repository and its files will remain untouched.
 
-## Important Notes
+## ❗ Troubleshooting
 
-- Each user needs their own fork.
-- ZIP downloads are not supported because Git metadata is required.
-- GitHub authentication must be configured.
-- The computer needs an internet connection when the script runs.
-- The script only updates `random_data.json`.
+**Git push fails?**
 
-## License
+- Make sure you are connected to the internet.
+- Check that you are logged into the correct GitHub account.
+- Make sure you have forked the repository.
+- Make sure Git is configured correctly.
+
+**Nothing happens after installation?**
+
+- Check whether the shortcut exists in `shell:startup`.
+- Try running `update.bat` manually.
+- Make sure GitHub authentication works.
+
+**Git is not installed?**
+
+Run `install.bat` again after installing Git manually if the automatic installation fails.
+
+## 📜 License
 
 MIT License
